@@ -31,6 +31,14 @@ class ParseEnvFileTest(unittest.TestCase):
             path = write(os.path.join(tmp, ".env.example"), "CONN=a=b=c\n")
             self.assertEqual(envfile.parse_env_file(path), {"CONN": "a=b=c"})
 
+    def test_ignores_a_leading_byte_order_mark(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, ".env.example")
+            handle = open(path, "w", encoding="utf-8-sig")
+            handle.write("API_KEY=abc\n")
+            handle.close()
+            self.assertEqual(envfile.parse_env_file(path), {"API_KEY": "abc"})
+
     def test_missing_file_returns_nothing(self):
         self.assertEqual(envfile.parse_env_file("/no/such/.env.example"), {})
 
