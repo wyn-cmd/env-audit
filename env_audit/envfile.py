@@ -37,7 +37,7 @@ def is_variable_name(name):
 def parse_env_file(path):
     entries = {}
     try:
-        with open(path, "r", encoding="utf-8", errors="replace") as handle:
+        with open(path, "r", encoding="utf-8-sig", errors="replace") as handle:
             lines = handle.read().splitlines()
     except OSError:
         return entries
