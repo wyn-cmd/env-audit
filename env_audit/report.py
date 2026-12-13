@@ -42,6 +42,10 @@ def _locations(entries):
 
 # Builds one titled block, or nothing at all when the block is empty.
 def _section(title, rows):
+    if not isinstance(title, str) or not title.strip():
+        raise ValueError("title must be a non-empty string")
+    if rows is None:
+        raise ValueError("rows must not be None")
     if not rows:
         return []
     out = ["", "%s (%d)" % (title, len(rows))]
