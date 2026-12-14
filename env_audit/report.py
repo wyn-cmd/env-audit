@@ -3,6 +3,21 @@ import json
 
 # Renders an audit result as the text a person reads in a terminal.
 def render_text(result):
+    if not isinstance(result, dict):
+        raise TypeError("result must be a dict")
+    required = [
+        "files_scanned",
+        "variables_read",
+        "reference",
+        "undocumented",
+        "unused",
+        "exposed",
+    ]
+    if result.get("reference"):
+        required.append("declared_count")
+    missing = [key for key in required if key not in result]
+    if missing:
+        raise ValueError("result missing required keys: %s" % ", ".join(missing))
     lines = [
         "env-audit: %d source file(s) scanned, %d variable(s) read"
         % (result["files_scanned"], result["variables_read"])
