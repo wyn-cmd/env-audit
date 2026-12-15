@@ -72,6 +72,10 @@ def scan_file(path):
 # Walks root and returns (uses, files_scanned) where uses maps a variable name
 # to a sorted list of (relative_path, line) locations.
 def scan_tree(root):
+    if not os.path.exists(root):
+        raise FileNotFoundError(f"Path does not exist: {root}")
+    if not os.path.isdir(root):
+        raise NotADirectoryError(f"Path is not a directory: {root}")
     uses = {}
     files_scanned = 0
     for path in iter_source_files(root):
